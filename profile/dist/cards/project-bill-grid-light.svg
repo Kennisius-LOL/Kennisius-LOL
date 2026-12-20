@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192">
+  <defs><clipPath id="ic-bill-grid-light"><rect x="24" y="42" width="28" height="28" rx="6"/></clipPath></defs>
   <rect x="4" y="4" width="392" height="184" rx="12" fill="#F2F1EF" stroke="#C5C2BC" stroke-width="1.2"/>
   <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#2E475B">MOD.03 // BILLING</text>
   <text x="376" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#5A6B78">STABLE · PWA</text>
-  <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0A0A0A">Bill-Grid</text>
+  <rect x="23" y="41" width="30" height="30" rx="7" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgZmlsbD0iIzExMTExMSIvPgogIDxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZDkzODFlIi8+CiAgPHRleHQgeD0iNjQiIHk9Ijg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjQ4IiBsZXR0ZXItc3BhY2luZz0iNCI+Qkc8L3RleHQ+Cjwvc3ZnPgo=" x="24" y="42" width="28" height="28" clip-path="url(#ic-bill-grid-light)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="62" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0A0A0A">Bill-Grid</text>
   <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#3F4B56">Deterministic offline billing, dual-layer</text>
   <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#3F4B56">VAT/PPN + WHT/PPh tax schedule,</text>
   <text x="24" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#3F4B56">AES-256-GCM vault, and A4 print-ready</text>

@@ -2,14 +2,27 @@
 // Palette: Obsidian Chrome (Onyx #0A0A0A, Charcoal Navy #0D1117, Tactical Slate #262D38, Blue Slate #536878, Alabaster Grey #E5E4E2)
 // Run: node profile/generate.mjs
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const CARDS_DIR = join(__dirname, "dist", "cards");
+const ICONS_DIR = join(__dirname, "icons");
 mkdirSync(CARDS_DIR, { recursive: true });
+
+function loadIconDataUri(id) {
+  for (const ext of [".svg", ".png"]) {
+    const file = join(ICONS_DIR, `${id}${ext}`);
+    if (existsSync(file)) {
+      const mime = ext === ".svg" ? "image/svg+xml" : "image/png";
+      const b64 = readFileSync(file).toString("base64");
+      return `data:${mime};base64,${b64}`;
+    }
+  }
+  return null;
+}
 
 const THEMES = {
   dark: {
@@ -227,8 +240,9 @@ function sectionHeaderSvg(mode, { index, title, kanji, rightLabel = "" }) {
 // ---------------------------------------------------------------------------
 // 6. PROJECT CARD (33.33% width, 400 x 192)
 // ---------------------------------------------------------------------------
-function projectCardSvg(mode, { mod, status, name, desc, tags }) {
+function projectCardSvg(mode, { id, mod, status, name, desc, tags }) {
   const t = THEMES[mode];
+  const iconUri = loadIconDataUri(id);
   const lines = wrapLines(desc, 42).slice(0, 3);
   const descEls = lines
     .map((line, i) => `<text x="24" y="${96 + i * 20}" font-family="${SANS}" font-size="13" fill="${t.fgMuted}">${esc(line)}</text>`)
@@ -246,11 +260,22 @@ function projectCardSvg(mode, { mod, status, name, desc, tags }) {
     })
     .join("\n  ");
 
+  const clipDef = iconUri
+    ? `<defs><clipPath id="ic-${esc(id)}-${mode}"><rect x="24" y="42" width="28" height="28" rx="6"/></clipPath></defs>`
+    : "";
+  const iconEl = iconUri
+    ? `<rect x="23" y="41" width="30" height="30" rx="7" fill="${t.surface}" stroke="${t.border}" stroke-width="1"/>
+  <image href="${iconUri}" x="24" y="42" width="28" height="28" clip-path="url(#ic-${esc(id)}-${mode})" preserveAspectRatio="xMidYMid slice"/>`
+    : "";
+  const titleX = iconUri ? 62 : 24;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192">
+  ${clipDef}
   <rect x="4" y="4" width="392" height="184" rx="12" fill="${t.card}" stroke="${t.border}" stroke-width="1.2"/>
   <text x="24" y="30" font-family="${MONO}" font-size="10" letter-spacing="1.4" fill="${t.accentBright}">${esc(mod)}</text>
   <text x="376" y="30" text-anchor="end" font-family="${MONO}" font-size="9.5" letter-spacing="1" fill="${t.fgDim}">${esc(status)}</text>
-  <text x="24" y="64" font-family="${SANS}" font-size="21" font-weight="700" fill="${t.fg}">${esc(name)}</text>
+  ${iconEl}
+  <text x="${titleX}" y="64" font-family="${SANS}" font-size="21" font-weight="700" fill="${t.fg}">${esc(name)}</text>
   ${descEls}
   ${tagEls}
 </svg>`;
@@ -259,16 +284,28 @@ function projectCardSvg(mode, { mod, status, name, desc, tags }) {
 // ---------------------------------------------------------------------------
 // 7. COMPACT SHIPPED REPO CARD (33.33%, 400 x 108)
 // ---------------------------------------------------------------------------
-function repoCardSvg(mode, { name, desc, lang }) {
+function repoCardSvg(mode, { id, name, desc, lang }) {
   const t = THEMES[mode];
+  const iconUri = loadIconDataUri(id);
   const lines = wrapLines(desc, 44).slice(0, 2);
   const descEls = lines
     .map((line, i) => `<text x="22" y="${56 + i * 17}" font-family="${SANS}" font-size="12" fill="${t.fgMuted}">${esc(line)}</text>`)
     .join("\n  ");
 
+  const clipDef = iconUri
+    ? `<defs><clipPath id="rc-${esc(id)}-${mode}"><rect x="22" y="16" width="22" height="22" rx="5"/></clipPath></defs>`
+    : "";
+  const iconEl = iconUri
+    ? `<rect x="21" y="15" width="24" height="24" rx="6" fill="${t.surface}" stroke="${t.border}" stroke-width="1"/>
+  <image href="${iconUri}" x="22" y="16" width="22" height="22" clip-path="url(#rc-${esc(id)}-${mode})" preserveAspectRatio="xMidYMid slice"/>`
+    : "";
+  const titleX = iconUri ? 52 : 22;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108">
+  ${clipDef}
   <rect x="4" y="4" width="392" height="100" rx="10" fill="${t.cardAlt}" stroke="${t.border}" stroke-width="1"/>
-  <text x="22" y="32" font-family="${MONO}" font-size="14" font-weight="700" fill="${t.fg}">${esc(name)}</text>
+  ${iconEl}
+  <text x="${titleX}" y="32" font-family="${MONO}" font-size="14" font-weight="700" fill="${t.fg}">${esc(name)}</text>
   <text x="378" y="32" text-anchor="end" font-family="${MONO}" font-size="10" fill="${t.accentBright}">${esc(lang)}</text>
   ${descEls}
 </svg>`;

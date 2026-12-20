@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192">
+  
   <rect x="4" y="4" width="392" height="184" rx="12" fill="#F2F1EF" stroke="#C5C2BC" stroke-width="1.2"/>
   <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#2E475B">MOD.06 // KNOWLEDGE</text>
   <text x="376" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#5A6B78">PUBLIC · APP</text>
+  
   <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0A0A0A">kb</text>
   <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#3F4B56">Local-first personal knowledge base with</text>
   <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#3F4B56">plain Markdown files, rebuildable SQLite</text>
