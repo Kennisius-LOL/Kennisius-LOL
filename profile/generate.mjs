@@ -93,8 +93,22 @@ function wrapLines(text, maxChars) {
   return lines;
 }
 
+function loadStats() {
+  const statsFile = join(__dirname, "stats.json");
+  if (existsSync(statsFile)) {
+    try {
+      return JSON.parse(readFileSync(statsFile, "utf8"));
+    } catch {
+      // Fall back to defaults
+    }
+  }
+  return null;
+}
+
+const LIVE_STATS = loadStats();
+
 // ---------------------------------------------------------------------------
-// 1. HERO BANNER (100% width, 1200 x 320)
+// 1. HERO BANNER (100% width, 1200 x 320) — subtle animated drafting rings
 // ---------------------------------------------------------------------------
 function heroSvg(mode) {
   const t = THEMES[mode];
@@ -107,19 +121,45 @@ function heroSvg(mode) {
       <stop offset="0%" stop-color="${t.accent}" stop-opacity="${t.glowOpacity}"/>
       <stop offset="100%" stop-color="${t.card}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scan-${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${t.accentBright}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.accentBright}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="${t.accentBright}" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .ring-cw { animation: spinCW-${mode} 72s linear infinite; transform-origin: 940px 160px; }
+      .ring-ccw { animation: spinCCW-${mode} 96s linear infinite; transform-origin: 940px 160px; }
+      .kanji-pulse { animation: kPulse-${mode} 10s ease-in-out infinite; }
+      .sweep { animation: scanMove-${mode} 12s ease-in-out infinite; }
+      @keyframes spinCW-${mode} { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCCW-${mode} { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes kPulse-${mode} { 0%, 100% { fill-opacity: 0.08; } 50% { fill-opacity: 0.14; } }
+      @keyframes scanMove-${mode} {
+        0% { transform: translateY(16px); opacity: 0; }
+        15% { opacity: 0.7; }
+        85% { opacity: 0.7; }
+        100% { transform: translateY(300px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ring-cw, .ring-ccw, .kanji-pulse, .sweep { animation: none; }
+      }
+    </style>
   </defs>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="url(#ht-${mode})"/>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="url(#gl-${mode})"/>
 
-  <!-- Subtle drafting crosshairs -->
+  <!-- Subtle animated drafting crosshairs -->
   <line x1="940" y1="24" x2="940" y2="296" stroke="${t.borderAccent}" stroke-opacity="0.22" stroke-dasharray="3 8"/>
   <line x1="760" y1="160" x2="1160" y2="160" stroke="${t.borderAccent}" stroke-opacity="0.22" stroke-dasharray="3 8"/>
-  <circle cx="940" cy="160" r="98" fill="none" stroke="${t.borderAccent}" stroke-opacity="0.22" stroke-dasharray="20 10 4 10"/>
-  <circle cx="940" cy="160" r="132" fill="none" stroke="${t.borderAccent}" stroke-opacity="0.14" stroke-dasharray="2 8"/>
+  <circle class="ring-cw" cx="940" cy="160" r="98" fill="none" stroke="${t.borderAccent}" stroke-opacity="0.28" stroke-dasharray="20 10 4 10"/>
+  <circle class="ring-ccw" cx="940" cy="160" r="132" fill="none" stroke="${t.borderAccent}" stroke-opacity="0.16" stroke-dasharray="2 8"/>
 
   <!-- Kanji watermark -->
-  <text x="940" y="218" text-anchor="middle" font-family="${JP}" font-size="168" font-weight="300" fill="${t.fg}" fill-opacity="0.09">創</text>
+  <text class="kanji-pulse" x="940" y="218" text-anchor="middle" font-family="${JP}" font-size="168" font-weight="300" fill="${t.fg}" fill-opacity="0.09">創</text>
+
+  <!-- Subtle scanline sweep -->
+  <rect class="sweep" x="16" y="0" width="1168" height="1.2" fill="url(#scan-${mode})"/>
 
   <!-- Corner registration ticks -->
   <path d="M 28 46 L 28 28 L 46 28" fill="none" stroke="${t.accentBright}" stroke-opacity="0.65" stroke-width="1.5"/>
@@ -174,13 +214,21 @@ function statCardSvg(mode, { kicker, bigValue, sublabel, metrics }) {
 // ---------------------------------------------------------------------------
 function languagesSvg(mode) {
   const t = THEMES[mode];
-  const segments = [
-    { name: "Vanilla ES6+", pct: 44, color: mode === "dark" ? "#8FAAC0" : "#3F5261" },
-    { name: "HTML / CSS Tokens", pct: 24, color: mode === "dark" ? "#536878" : "#5B7487" },
-    { name: "Node.js Streams", pct: 16, color: mode === "dark" ? "#6FA88A" : "#3E7A5C" },
-    { name: "Python TUI", pct: 10, color: mode === "dark" ? "#C9A96E" : "#8A6420" },
-    { name: "SQLite / FTS5", pct: 6, color: mode === "dark" ? "#9AA5B1" : "#6B7280" },
-  ];
+  const palette =
+    mode === "dark"
+      ? ["#8FAAC0", "#536878", "#6FA88A", "#C9A96E", "#9AA5B1"]
+      : ["#3F5261", "#5B7487", "#3E7A5C", "#8A6420", "#6B7280"];
+  const rawSegments =
+    LIVE_STATS?.languages?.length > 0
+      ? LIVE_STATS.languages
+      : [
+          { name: "Vanilla ES6+", pct: 44 },
+          { name: "HTML / CSS Tokens", pct: 24 },
+          { name: "Node.js Streams", pct: 16 },
+          { name: "Python TUI", pct: 10 },
+          { name: "SQLite / FTS5", pct: 6 },
+        ];
+  const segments = rawSegments.slice(0, 5).map((s, i) => ({ ...s, color: palette[i % palette.length] }));
   const barW = 1136;
   let cursor = 32;
   const rects = segments
@@ -524,16 +572,19 @@ const SOCIALS = [
 // ---------------------------------------------------------------------------
 for (const mode of ["dark", "light"]) {
   writeCard(`hero-${mode}.svg`, heroSvg(mode));
+  const repoCount = LIVE_STATS?.publicRepos ?? 19;
+  const starCount = LIVE_STATS?.stars ?? 0;
+  const updatedLabel = LIVE_STATS?.updatedAt ? ` · synced ${LIVE_STATS.updatedAt}` : "";
   writeCard(
     `stats-${mode}.svg`,
     statCardSvg(mode, {
       kicker: "ENGINEERING METRICS // 解",
-      bigValue: "19 Public Repos",
-      sublabel: "Handcrafted systems, CLIs & local-first PWAs",
+      bigValue: `${repoCount} Public Repos`,
+      sublabel: `Handcrafted systems, CLIs & local-first PWAs${updatedLabel}`,
       metrics: [
+        { value: `${starCount}`, label: "TOTAL STARS" },
         { value: "0%", label: "EXTERNAL BLOAT" },
         { value: "<50ms", label: "CLI BOOT TARGET" },
-        { value: "<16ms", label: "SIM FRAME TIME" },
       ],
     })
   );
@@ -599,6 +650,15 @@ const readme = `<!-- GENERATED by profile/generate.mjs. Edit profile/generate.mj
 <p align="center"><a href="https://github.com/Kennisius-LOL"><img src="https://komarev.com/ghpvc/?username=Kennisius-LOL&label=PROFILE%20VIEWS&color=536878&labelColor=0A0A0A&style=flat-square" alt="Profile views"></a></p>
 
 <div align="center">${pic("stats", "50%", "Engineering metrics: 19 public repos", "https://github.com/Kennisius-LOL?tab=repositories")}${pic("activity", "50%", "Design axioms: Obsidian Chrome", "https://kennisius-lol.github.io/mbmassie.github.io/")}${pic("languages", "100%", "Core stack and runtime focus", "https://github.com/Kennisius-LOL?tab=repositories")}${pic("now", "100%", "Active focus", "https://kennisius-lol.github.io/mbmassie.github.io/")}${pic("h-projects", "100%", "Featured builds")}${projectLinks}${pic("h-shipped", "100%", "Recently shipped", "https://github.com/Kennisius-LOL?tab=repositories&sort=updated")}${repoLinks}${pic("stack", "100%", "Toolkit and technologies")}${pic("h-connect", "100%", "Connect and dispatch")}${socialLinks}</div>
+
+<details>
+<summary><b>More GitHub stats</b></summary>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kennisius-LOL/Kennisius-LOL/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Kennisius-LOL/Kennisius-LOL/output/github-contribution-grid-snake.svg" alt="Snake eating the contribution grid" width="100%">
+</picture>
+</details>
 
 <div align="center">${pic("footer", "100%", "Let's engineer something deterministic.", "https://kennisius-lol.github.io/mbmassie.github.io/")}${pic("cta-portfolio", "33.33%", "Portfolio and dossier", "https://kennisius-lol.github.io/mbmassie.github.io/")}${pic("cta-email", "33.33%", "Email dispatch", "mailto:kenziemassie13@gmail.com")}${pic("cta-linkedin", "33.33%", "LinkedIn", "https://www.linkedin.com/in/kenzie-massie-13048a456/")}</div>
 `;

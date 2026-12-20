@@ -7,19 +7,45 @@
       <stop offset="0%" stop-color="#536878" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="scan-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FAAC0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8FAAC0" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8FAAC0" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .ring-cw { animation: spinCW-dark 72s linear infinite; transform-origin: 940px 160px; }
+      .ring-ccw { animation: spinCCW-dark 96s linear infinite; transform-origin: 940px 160px; }
+      .kanji-pulse { animation: kPulse-dark 10s ease-in-out infinite; }
+      .sweep { animation: scanMove-dark 12s ease-in-out infinite; }
+      @keyframes spinCW-dark { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes spinCCW-dark { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes kPulse-dark { 0%, 100% { fill-opacity: 0.08; } 50% { fill-opacity: 0.14; } }
+      @keyframes scanMove-dark {
+        0% { transform: translateY(16px); opacity: 0; }
+        15% { opacity: 0.7; }
+        85% { opacity: 0.7; }
+        100% { transform: translateY(300px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ring-cw, .ring-ccw, .kanji-pulse, .sweep { animation: none; }
+      }
+    </style>
   </defs>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="#0D1117" stroke="#262D38" stroke-width="1.5"/>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="url(#ht-dark)"/>
   <rect x="4" y="4" width="1192" height="312" rx="14" fill="url(#gl-dark)"/>
 
-  <!-- Subtle drafting crosshairs -->
+  <!-- Subtle animated drafting crosshairs -->
   <line x1="940" y1="24" x2="940" y2="296" stroke="#536878" stroke-opacity="0.22" stroke-dasharray="3 8"/>
   <line x1="760" y1="160" x2="1160" y2="160" stroke="#536878" stroke-opacity="0.22" stroke-dasharray="3 8"/>
-  <circle cx="940" cy="160" r="98" fill="none" stroke="#536878" stroke-opacity="0.22" stroke-dasharray="20 10 4 10"/>
-  <circle cx="940" cy="160" r="132" fill="none" stroke="#536878" stroke-opacity="0.14" stroke-dasharray="2 8"/>
+  <circle class="ring-cw" cx="940" cy="160" r="98" fill="none" stroke="#536878" stroke-opacity="0.28" stroke-dasharray="20 10 4 10"/>
+  <circle class="ring-ccw" cx="940" cy="160" r="132" fill="none" stroke="#536878" stroke-opacity="0.16" stroke-dasharray="2 8"/>
 
   <!-- Kanji watermark -->
-  <text x="940" y="218" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="168" font-weight="300" fill="#E5E4E2" fill-opacity="0.09">創</text>
+  <text class="kanji-pulse" x="940" y="218" text-anchor="middle" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="168" font-weight="300" fill="#E5E4E2" fill-opacity="0.09">創</text>
+
+  <!-- Subtle scanline sweep -->
+  <rect class="sweep" x="16" y="0" width="1168" height="1.2" fill="url(#scan-dark)"/>
 
   <!-- Corner registration ticks -->
   <path d="M 28 46 L 28 28 L 46 28" fill="none" stroke="#8FAAC0" stroke-opacity="0.65" stroke-width="1.5"/>

@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108">
-  
+  <defs><clipPath id="rc-home-cockpit-light"><rect x="22" y="16" width="22" height="22" rx="5"/></clipPath></defs>
   <rect x="4" y="4" width="392" height="100" rx="10" fill="#EAE8E5" stroke="#C5C2BC" stroke-width="1"/>
-  
-  <text x="22" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0A0A0A">Home-Cockpit</text>
+  <rect x="21" y="15" width="24" height="24" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjMTIxNjFDIi8+CiAgPHJlY3QgeD0iNyIgeT0iNyIgd2lkdGg9IjgiIGhlaWdodD0iOCIgcng9IjEuOCIgZmlsbD0iIzhGQUFDMCIvPgogIDxyZWN0IHg9IjE3IiB5PSI3IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiByeD0iMS44IiBmaWxsPSIjNTM2ODc4Ii8+CiAgPHJlY3QgeD0iNyIgeT0iMTciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxLjgiIGZpbGw9IiM1MzY4NzgiLz4KICA8cmVjdCB4PSIxNyIgeT0iMTciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxLjgiIGZpbGw9IiNFNUU0RTIiLz4KPC9zdmc+Cg==" x="22" y="16" width="22" height="22" clip-path="url(#rc-home-cockpit-light)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="52" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0A0A0A">Home-Cockpit</text>
   <text x="378" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#2E475B">JS</text>
   <text x="22" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#3F4B56">Personal command dashboard milestone for</text>
   <text x="22" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#3F4B56">daily tools and status checks.</text>

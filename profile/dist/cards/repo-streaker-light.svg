@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108">
-  
+  <defs><clipPath id="rc-streaker-light"><rect x="22" y="16" width="22" height="22" rx="5"/></clipPath></defs>
   <rect x="4" y="4" width="392" height="100" rx="10" fill="#EAE8E5" stroke="#C5C2BC" stroke-width="1"/>
-  
-  <text x="22" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0A0A0A">Streaker</text>
+  <rect x="21" y="15" width="24" height="24" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjMTIxNjFDIi8+CiAgPHJlY3QgeD0iNy41IiB5PSIxOSIgd2lkdGg9IjMuOCIgaGVpZ2h0PSI2IiByeD0iMSIgZmlsbD0iIzUzNjg3OCIvPgogIDxyZWN0IHg9IjE0LjEiIHk9IjEzLjUiIHdpZHRoPSIzLjgiIGhlaWdodD0iMTEuNSIgcng9IjEiIGZpbGw9IiM4RkFBQzAiLz4KICA8cmVjdCB4PSIyMC43IiB5PSI3LjUiIHdpZHRoPSIzLjgiIGhlaWdodD0iMTcuNSIgcng9IjEiIGZpbGw9IiNFNUU0RTIiLz4KPC9zdmc+Cg==" x="22" y="16" width="22" height="22" clip-path="url(#rc-streaker-light)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="52" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#0A0A0A">Streaker</text>
   <text x="378" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#2E475B">JS</text>
   <text x="22" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#3F4B56">Minimal habit and consistency streak tracker</text>
   <text x="22" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#3F4B56">built for daily momentum.</text>

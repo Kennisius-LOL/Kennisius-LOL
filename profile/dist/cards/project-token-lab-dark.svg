@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192">
-  
+  <defs><clipPath id="ic-token-lab-dark"><rect x="24" y="42" width="28" height="28" rx="6"/></clipPath></defs>
   <rect x="4" y="4" width="392" height="184" rx="12" fill="#0D1117" stroke="#262D38" stroke-width="1.2"/>
   <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#8FAAC0">MOD.05 // SEC-LAB</text>
   <text x="376" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#6E7F8E">PUBLIC · TOOL</text>
-  
-  <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E5E4E2">token-lab</text>
+  <rect x="23" y="41" width="30" height="30" rx="7" fill="#1A2029" stroke="#262D38" stroke-width="1"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI3IiBmaWxsPSIjMTIxNjFDIi8+CiAgPHBhdGggZD0iTSAxNiA2LjUgTCAyNCAxMCBWIDE1LjUgQyAyNCAyMC41IDIwLjUgMjQgMTYgMjUuNSBDIDExLjUgMjQgOCAyMC41IDggMTUuNSBWIDEwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhGQUFDMCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjE0LjUiIHI9IjIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTVFNEUyIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogIDxsaW5lIHgxPSIxNiIgeTE9IjE2LjgiIHgyPSIxNiIgeTI9IjIwLjIiIHN0cm9rZT0iI0U1RTRFMiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" x="24" y="42" width="28" height="28" clip-path="url(#ic-token-lab-dark)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="62" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E5E4E2">token-lab</text>
   <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">Zero-dependency OAuth 2.1, PKCE, DPoP &amp;</text>
   <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">JWT exploit sandbox powered by the native</text>
   <text x="24" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">browser Web Crypto API.</text>

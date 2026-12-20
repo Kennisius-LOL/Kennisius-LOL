@@ -1,0 +1,41 @@
+name: Update Profile Cards
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch live GitHub stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/fetch-stats.mjs
+
+      - name: Regenerate SVG cards and README
+        run: node profile/generate.mjs
+
+      - name: Commit changes if updated
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add profile/stats.json profile/dist/cards README.md
+            git commit -m "chore: refresh live profile stats and SVG cards"
+            git push
+          else
+            echo "No changes to commit."
+          fi
