@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192">
+  <rect x="4" y="4" width="392" height="184" rx="12" fill="#0D1117" stroke="#262D38" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#8FAAC0">MOD.03 // BILLING</text>
+  <text x="376" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#6E7F8E">STABLE · PWA</text>
+  <text x="24" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#E5E4E2">Bill-Grid</text>
+  <text x="24" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">Deterministic offline billing, dual-layer</text>
+  <text x="24" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">VAT/PPN + WHT/PPh tax schedule,</text>
+  <text x="24" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9AA5B1">AES-256-GCM vault, and A4 print-ready</text>
+  <rect x="24" y="156" width="104.39999999999999" height="20" rx="5" fill="#1A2029" stroke="#262D38" stroke-width="1"/>
+  <text x="76.19999999999999" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#9AA5B1">STATE MACHINE</text>
+  <rect x="134.39999999999998" y="156" width="63.6" height="20" rx="5" fill="#1A2029" stroke="#262D38" stroke-width="1"/>
+  <text x="166.2" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#9AA5B1">AES-256</text>
+  <rect x="203.99999999999997" y="156" width="29.6" height="20" rx="5" fill="#1A2029" stroke="#262D38" stroke-width="1"/>
+  <text x="218.79999999999998" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" letter-spacing="0.5" fill="#9AA5B1">A4</text>
+</svg>

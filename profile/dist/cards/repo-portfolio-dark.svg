@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108">
+  <rect x="4" y="4" width="392" height="100" rx="10" fill="#12161C" stroke="#262D38" stroke-width="1"/>
+  <text x="22" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#E5E4E2">mbmassie.github.io</text>
+  <text x="378" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#8FAAC0">HTML/CSS</text>
+  <text x="22" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#9AA5B1">MASSIE 2.0 portfolio, architectural dossier</text>
+  <text x="22" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#9AA5B1">&amp; contract dispatch portal.</text>
+</svg>

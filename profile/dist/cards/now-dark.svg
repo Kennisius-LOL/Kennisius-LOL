@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 112" width="1200" height="112">
+  <rect x="4" y="4" width="1192" height="104" rx="12" fill="#0D1117" stroke="#262D38" stroke-width="1.2"/>
+  <rect x="4" y="20" width="3" height="72" rx="1.5" fill="#8FAAC0"/>
+  <text x="32" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#8FAAC0">NOW // ACTIVE FOCUS</text>
+  <text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#E5E4E2">Engineering local-first PWAs, deterministic CLI suites &amp; security audits.</text>
+  <text x="32" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#9AA5B1">Open for 1–2 week focused sprints, architecture audits, and custom tooling retainers · Remote worldwide</text>
+</svg>

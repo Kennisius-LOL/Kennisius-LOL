@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136" width="1200" height="136">
+  <rect x="4" y="4" width="1192" height="128" rx="12" fill="#F2F1EF" stroke="#C5C2BC" stroke-width="1.2"/>
+  <text x="32" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.8" fill="#2E475B">TOOLKIT &amp; TECHNOLOGIES</text>
+  <rect x="32" y="52" width="143" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="103.5" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">JavaScript ES6+</text>
+  <rect x="185" y="52" width="80.6" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="225.3" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Node.js</text>
+  <rect x="275.6" y="52" width="65" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="308.1" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">HTML5</text>
+  <rect x="350.6" y="52" width="111.8" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="406.5" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">CSS3 Tokens</text>
+  <rect x="472.40000000000003" y="52" width="96.2" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="520.5" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Canvas 2D</text>
+  <rect x="578.6" y="52" width="135.2" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="646.2" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Web Crypto API</text>
+  <rect x="723.8" y="52" width="143" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="795.3" y="70" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Service Workers</text>
+  <rect x="32" y="90" width="111.8" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="87.9" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">SQLite FTS5</text>
+  <rect x="153.8" y="90" width="72.8" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="190.20000000000002" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Python</text>
+  <rect x="236.60000000000002" y="90" width="135.2" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="304.20000000000005" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Textual / Rich</text>
+  <rect x="381.8" y="90" width="49.4" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="406.5" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Git</text>
+  <rect x="441.2" y="90" width="65" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="473.7" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">Linux</text>
+  <rect x="516.2" y="90" width="127.39999999999999" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="579.9000000000001" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">CSP Hardening</text>
+  <rect x="653.6" y="90" width="88.4" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="697.8000000000001" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">WCAG AAA</text>
+  <rect x="752" y="90" width="49.4" height="28" rx="6" fill="#DCDAD7" stroke="#C5C2BC" stroke-width="1"/>
+  <text x="776.7" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0A0A0A">PWA</text>
+</svg>

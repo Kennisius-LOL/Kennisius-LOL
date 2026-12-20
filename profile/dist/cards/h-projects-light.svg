@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54">
+  <text x="12" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="2" fill="#2E475B">01</text>
+  <text x="58" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.4" fill="#0A0A0A">FEATURED BUILDS</text>
+  <text x="235" y="34" font-family="'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif" font-size="16" fill="#5A6B78">作</text>
+  <text x="1188" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#5A6B78">9 SELECTED REPOS</text>
+  <line x1="12" y1="48" x2="1188" y2="48" stroke="#C5C2BC" stroke-width="1"/>
+</svg>
