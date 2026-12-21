@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "publicRepos": 20,
   "followers": 0,
   "stars": 0,
   "languages": [
     {
       "name": "JavaScript",
-      "pct": 48
+      "pct": 49
     },
     {
       "name": "HTML",
@@ -14,11 +14,11 @@
     },
     {
       "name": "TypeScript",
-      "pct": 15
+      "pct": 13
     },
     {
       "name": "CSS",
-      "pct": 7
+      "pct": 8
     },
     {
       "name": "Java",
